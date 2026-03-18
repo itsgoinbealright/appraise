@@ -9,48 +9,28 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#F7F6F2;
-  --surface:#FFFFFF;
-  --border:#E4E2DA;
-  --border-mid:#C8C5BB;
-  --text:#1A1917;
-  --muted:#8A887F;
-  --accent:#2D5A3D;
-  --accent-light:#EAF0EC;
-  --danger:#8B2E2E;
-  --danger-light:#F5EAEA;
-  --warn:#7A5C1E;
-  --warn-light:#F5EFE0;
-  --success:#2D5A3D;
-  --success-light:#EAF0EC;
-  --radius:8px;
-  --radius-lg:12px;
+  --bg:#F7F6F2;--surface:#FFFFFF;--border:#E4E2DA;--border-mid:#C8C5BB;
+  --text:#1A1917;--muted:#8A887F;--accent:#2D5A3D;--accent-light:#EAF0EC;
+  --danger:#8B2E2E;--danger-light:#F5EAEA;--warn:#7A5C1E;--warn-light:#F5EFE0;
+  --radius:8px;--radius-lg:12px;
 }
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
-h1,h2,h3,.serif{font-family:'DM Serif Display',serif;}
-
-/* LAYOUT */
 .app{min-height:100vh;}
 .screen{display:none;}.screen.active{display:block;}
 .topnav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:52px;}
-.brand{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);letter-spacing:-0.02em;}
+.brand{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);letter-spacing:-0.02em;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity 0.3s;display:inline-block;}
+.sdot.on{opacity:1;}
 .nav-links{display:flex;align-items:center;gap:0.25rem;}
 .page{max-width:960px;margin:0 auto;padding:2.5rem 2rem;}
-.page-sm{max-width:520px;margin:0 auto;padding:2.5rem 2rem;}
-
-/* TYPE */
+.page-sm{max-width:560px;margin:0 auto;padding:2.5rem 2rem;}
 .eyebrow{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;}
 .page-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);margin-bottom:0.25rem;}
 .page-sub{font-size:14px;color:var(--muted);margin-bottom:2rem;}
-
-/* CARDS */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;}
-.card-sm{padding:1rem;}
 .section-title{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;}
-
-/* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;padding:8px 16px;border-radius:var(--radius);border:1px solid var(--border-mid);background:transparent;color:var(--text);cursor:pointer;transition:all 0.12s;white-space:nowrap;}
-.btn:hover{background:var(--border);border-color:var(--border-mid);}
+.btn:hover{background:var(--border);}
 .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
 .btn-primary:hover{opacity:0.85;background:var(--text);}
 .btn-sm{padding:5px 11px;font-size:12px;}
@@ -61,37 +41,36 @@ h1,h2,h3,.serif{font-family:'DM Serif Display',serif;}
 .nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:none;padding:0;margin-bottom:1.75rem;font-family:'DM Sans',sans-serif;}
 .nav-back:hover{color:var(--text);}
 .row-actions{display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1.25rem;flex-wrap:wrap;}
-
-/* FORMS */
 .fl{display:block;font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.35rem;}
 input[type=text],input[type=number],input[type=file],select,textarea{width:100%;font-size:14px;font-family:'DM Sans',sans-serif;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);outline:none;transition:border-color 0.12s;}
 input:focus,select:focus,textarea:focus{border-color:var(--border-mid);}
-textarea{resize:vertical;min-height:70px;}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr;}}
+@media(max-width:560px){.g2{grid-template-columns:1fr;}}
 .fg{margin-bottom:0.875rem;}.fg:last-child{margin-bottom:0;}
-
-/* BADGES */
-.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;font-family:'DM Sans',sans-serif;}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;}
 .bd{background:var(--border);color:var(--muted);}
 .bp{background:#E3EDF5;color:#1E4D72;}
 .br{background:var(--warn-light);color:var(--warn);}
-.ba{background:var(--success-light);color:var(--success);}
+.ba{background:var(--accent-light);color:var(--accent);}
 .bl{background:var(--danger-light);color:var(--danger);}
+.bexp{background:#FFF3E0;color:#E65100;}
 
 /* JOB LIST */
-.job-item{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;margin-bottom:0.6rem;}
+.job-list-controls{display:flex;gap:0.75rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.job-list-controls input{flex:1;min-width:200px;}
+.job-list-controls select{width:auto;min-width:140px;}
+.job-item{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;margin-bottom:0.6rem;}
 .job-item:hover{border-color:var(--border-mid);box-shadow:0 2px 8px rgba(0,0,0,0.04);}
 .jname{font-size:15px;font-weight:500;color:var(--text);}
-.jsub{font-size:13px;color:var(--muted);margin-top:2px;}
+.jsub{font-size:12px;color:var(--muted);margin-top:2px;}
 .new-job-btn{width:100%;padding:1rem;border:1px dashed var(--border-mid);border-radius:var(--radius-lg);background:transparent;color:var(--muted);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.12s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.25rem;}
 .new-job-btn:hover{border-color:var(--text);color:var(--text);background:var(--surface);}
 
 /* CHIPS */
 .chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;}
 .chip{padding:5px 13px;font-size:12px;border-radius:20px;border:1px solid var(--border-mid);cursor:pointer;color:var(--muted);background:transparent;font-family:'DM Sans',sans-serif;transition:all 0.12s;}
-.chip.on,.chip:hover{background:var(--text);color:var(--bg);border-color:var(--text);}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+.chip:hover:not(.on){border-color:var(--text);color:var(--text);}
 
 /* TABS */
 .tabs{display:flex;gap:0.4rem;margin-bottom:1.75rem;flex-wrap:wrap;}
@@ -99,11 +78,16 @@ textarea{resize:vertical;min-height:70px;}
 .tab.active{background:var(--text);color:var(--bg);border-color:var(--text);}
 .tab:hover:not(.active){border-color:var(--border-mid);color:var(--text);}
 
+/* DEFERRED TABS */
+.list-tabs{display:flex;gap:0.4rem;margin-bottom:1.25rem;}
+.list-tab{padding:6px 14px;font-size:13px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.12s;}
+.list-tab.active{background:var(--text);color:var(--bg);border-color:var(--text);}
+
 /* SPATIAL */
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.75rem;margin-bottom:1.25rem;}
 .sp-item label{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.3rem;}
 
-/* LINE ITEMS TABLE */
+/* LINE ITEMS */
 .li-table{width:100%;border-collapse:collapse;font-size:13px;}
 .li-table th{text-align:left;padding:6px 8px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);border-bottom:1px solid var(--border);}
 .li-table td{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle;}
@@ -112,16 +96,22 @@ textarea{resize:vertical;min-height:70px;}
 .li-table input[type=text]{font-size:13px;padding:4px 6px;}
 .lic{width:15px;height:15px;cursor:pointer;accent-color:var(--text);}
 .auto-tag{font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 7px;border-radius:4px;display:inline-block;font-weight:500;}
+.locked-cost{font-size:13px;color:var(--muted);padding:4px 6px;}
+
+/* ADD LINE ITEM PICKER */
+.li-picker{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-top:0.75rem;}
+.li-picker-tabs{display:flex;gap:0.4rem;margin-bottom:1rem;}
+.li-picker-tab{padding:5px 12px;font-size:12px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.12s;}
+.li-picker-tab.active{background:var(--text);color:var(--bg);border-color:var(--text);}
+.rc-pick-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:var(--radius);cursor:pointer;transition:background 0.1s;font-size:13px;}
+.rc-pick-item:hover{background:var(--surface);}
+.rc-pick-item span{color:var(--muted);font-size:12px;}
 
 /* TOTALS */
 .tot{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);}
 .trow{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;color:var(--muted);}
 .trow.grand{font-size:19px;color:var(--text);padding-top:10px;margin-top:6px;border-top:1px solid var(--border);}
 .trow.grand span:last-child{font-family:'DM Serif Display',serif;}
-.mr{display:flex;align-items:center;gap:10px;padding:6px 0;}
-.mr label{font-size:13px;color:var(--muted);min-width:90px;}
-.mr input[type=range]{flex:1;accent-color:var(--text);}
-.mv{font-size:13px;font-weight:500;min-width:36px;text-align:right;color:var(--text);}
 
 /* LOCK BTN */
 .lock-btn{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--muted);cursor:pointer;transition:all 0.15s;}
@@ -129,13 +119,12 @@ textarea{resize:vertical;min-height:70px;}
 .ldot{width:7px;height:7px;border-radius:50%;background:var(--border-mid);flex-shrink:0;}
 .lock-btn.locked .ldot{background:var(--danger);}
 
-/* TRADE SECTIONS */
+/* TRADES */
 .trade-sec{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:0.6rem;}
 .trade-sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--bg);}
-
-/* CONSOLIDATED */
-.con-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;}
-.con-row:last-child{border-bottom:none;}
+.inv-box{padding:1rem 1.25rem;background:var(--bg);border-radius:var(--radius);margin-top:0.75rem;border:1px solid var(--border);}
+.inv-row{display:flex;gap:8px;margin-top:0.75rem;flex-wrap:wrap;}
+.inv-row input{flex:1;min-width:100px;}
 
 /* RATE TABLE */
 .rate-table{width:100%;border-collapse:collapse;font-size:13px;}
@@ -156,40 +145,41 @@ textarea{resize:vertical;min-height:70px;}
 .tog::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:white;transition:left 0.15s;}
 .tog.on::after{left:18px;}
 
+/* EXPORT */
+.ex-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:700px){.ex-wrap{grid-template-columns:1fr;}}
+.prev-outer{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:#EFEFEB;padding:1.25rem;}
+.prev-inner{transform:scale(0.62);transform-origin:top left;width:161%;}
+
+/* COUNTDOWN */
+.countdown{font-size:12px;font-weight:500;padding:2px 8px;border-radius:20px;}
+.countdown-ok{background:var(--accent-light);color:var(--accent);}
+.countdown-warn{background:var(--warn-light);color:var(--warn);}
+.countdown-exp{background:var(--danger-light);color:var(--danger);}
+
 /* SIGNIN */
 .signin-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 52px);}
 .signin-card{width:100%;max-width:340px;padding:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);text-align:center;}
 .signin-card h2{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:0.5rem;}
 .signin-card p{font-size:14px;color:var(--muted);margin-bottom:1.75rem;line-height:1.6;}
-
-/* AVATAR */
 .avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;}
 .avatar-init{width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--muted);}
-
-/* SAVE DOT */
-.sdot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity 0.3s;display:inline-block;margin-left:6px;}
-.sdot.on{opacity:1;}
-
-/* MISC */
 .empty{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:14px;}
 .spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--muted);border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.inv-box{padding:1rem 1.25rem;background:var(--bg);border-radius:var(--radius);margin-top:0.75rem;border:1px solid var(--border);}
-.inv-row{display:flex;gap:8px;margin-top:0.75rem;flex-wrap:wrap;}
-.inv-row input{flex:1;min-width:100px;}
 
-/* EXPORT PREVIEW */
-.ex-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
-@media(max-width:700px){.ex-wrap{grid-template-columns:1fr;}}
-.prev-outer{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:#EFEFEB;padding:1.25rem;}
-.prev-inner{transform:scale(0.62);transform-origin:top left;width:161%;}
+/* CONFIRM MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;max-width:380px;width:100%;text-align:center;}
+.modal h3{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:0.75rem;}
+.modal p{font-size:14px;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;}
+.modal-actions{display:flex;gap:0.75rem;justify-content:center;}
 </style>
 </head>
 <body>
 <div class="app">
-
 <nav class="topnav">
-  <span class="brand">Appraise <span class="sdot" id="sdot"></span></span>
+  <span class="brand" onclick="goHome()">Appraise <span class="sdot" id="sdot"></span></span>
   <div class="nav-links" id="tnav"></div>
 </nav>
 
@@ -213,8 +203,21 @@ textarea{resize:vertical;min-height:70px;}
     <div class="eyebrow">Job hub</div>
     <div class="page-title">Jobs</div>
     <div class="page-sub">Your active estimates and job files.</div>
+    <div class="list-tabs">
+      <button class="list-tab active" id="lt-active" onclick="setListTab('active')">Active</button>
+      <button class="list-tab" id="lt-deferred" onclick="setListTab('deferred')">Deferred</button>
+    </div>
+    <div class="job-list-controls">
+      <input type="text" id="job-search" placeholder="Search jobs..." oninput="renderJobs()" />
+      <select id="job-sort" onchange="renderJobs()">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="high">Total — high to low</option>
+        <option value="low">Total — low to high</option>
+      </select>
+    </div>
     <div id="job-list"><div class="empty"><span class="spinner"></span></div></div>
-    <button class="new-job-btn" onclick="go('s-newjob')">+ New job</button>
+    <button class="new-job-btn" id="new-job-btn" onclick="go('s-newjob')">+ New job</button>
   </div>
 </div>
 
@@ -224,9 +227,22 @@ textarea{resize:vertical;min-height:70px;}
     <button class="nav-back" onclick="go('s-jobs')">← Jobs</button>
     <div class="page-title" style="margin-bottom:1.5rem;">New job</div>
     <div class="card">
-      <div class="g2 fg"><div><label class="fl">Job name</label><input type="text" id="nj-name" placeholder="Morrison Kitchen Reno" /></div><div><label class="fl">Client</label><input type="text" id="nj-client" placeholder="Client name" /></div></div>
+      <div class="g2 fg">
+        <div><label class="fl">Job name</label><input type="text" id="nj-name" placeholder="Morrison Kitchen Reno" /></div>
+        <div><label class="fl">Client</label><input type="text" id="nj-client" placeholder="Client name" /></div>
+      </div>
       <div class="fg"><label class="fl">Your trade</label><select id="nj-trade" onchange="renderNjChips()"></select></div>
-      <div><label class="fl">Project type</label><div class="chips" id="nj-chips"></div></div>
+      <div class="fg">
+        <label class="fl">Project type — pick all that apply</label>
+        <div class="chips" id="nj-chips"></div>
+      </div>
+      <div class="fg" style="margin-top:0.75rem;">
+        <label class="fl">Or add your own</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="nj-custom-type" placeholder="Custom project type" style="flex:1;" />
+          <button class="btn btn-sm" onclick="addCustomType()">Add</button>
+        </div>
+      </div>
     </div>
     <div class="row-actions">
       <button class="btn" onclick="go('s-jobs')">Cancel</button>
@@ -240,8 +256,15 @@ textarea{resize:vertical;min-height:70px;}
   <div class="page">
     <button class="nav-back" onclick="go('s-jobs')">← Jobs</button>
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.75rem;">
-      <div><div class="eyebrow" id="jd-eye"></div><div class="page-title" id="jd-name"></div><div style="font-size:13px;color:var(--muted);margin-top:2px;" id="jd-meta"></div></div>
-      <button class="lock-btn" id="lock-btn" onclick="toggleLock()"><span class="ldot"></span><span id="lock-lbl">Live rates</span></button>
+      <div>
+        <div class="eyebrow" id="jd-eye"></div>
+        <div class="page-title" id="jd-name"></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px;" id="jd-meta"></div>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+        <span id="jd-countdown"></span>
+        <button class="lock-btn" id="lock-btn" onclick="toggleLock()"><span class="ldot"></span><span id="lock-lbl">Live rates</span></button>
+      </div>
     </div>
     <div class="tabs" id="jd-tabs"></div>
     <div id="tab-scope"></div>
@@ -255,36 +278,50 @@ textarea{resize:vertical;min-height:70px;}
   <div class="page">
     <div class="eyebrow">Profile</div>
     <div class="page-title">Rate card</div>
-    <div class="page-sub">Your costs and labour rates. Jobs draw from these automatically.</div>
+    <div class="page-sub">Your costs, labour rates, and default margins. Jobs draw from these automatically.</div>
+    <div class="card">
+      <div class="section-title">Settings</div>
+      <div class="g2 fg">
+        <div><label class="fl">Estimate prefix</label><input type="text" id="est-prefix" placeholder="EST" oninput="updPrefix()" /></div>
+        <div><label class="fl">Next estimate #</label><input type="number" id="est-counter" placeholder="1" oninput="updCounter()" /></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Default margins (hidden from clients)</label>
+        <div style="margin-top:0.5rem;">
+          <div style="display:flex;align-items:center;gap:10px;padding:6px 0;"><label style="font-size:13px;color:var(--muted);min-width:90px;">Overhead</label><input type="range" min="0" max="30" step="1" id="def-oh" oninput="onDM('oh',this.value)" style="flex:1;accent-color:var(--text);" /><span style="font-size:13px;font-weight:500;min-width:36px;text-align:right;" id="def-oh-v">10%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:6px 0;"><label style="font-size:13px;color:var(--muted);min-width:90px;">Margin</label><input type="range" min="0" max="40" step="1" id="def-mg" oninput="onDM('mg',this.value)" style="flex:1;accent-color:var(--text);" /><span style="font-size:13px;font-weight:500;min-width:36px;text-align:right;" id="def-mg-v">20%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:6px 0;"><label style="font-size:13px;color:var(--muted);min-width:90px;">Contingency</label><input type="range" min="0" max="20" step="1" id="def-ct" oninput="onDM('ct',this.value)" style="flex:1;accent-color:var(--text);" /><span style="font-size:13px;font-weight:500;min-width:36px;text-align:right;" id="def-ct-v">5%</span></div>
+        </div>
+      </div>
+    </div>
     <div class="card"><div class="section-title">Trade</div><select id="prof-trade" onchange="renderRC()"></select></div>
     <div class="card" id="rc-body"></div>
-    <div class="card">
-      <div class="section-title">Default margins</div>
-      <div class="mr"><label>Overhead</label><input type="range" min="0" max="30" step="1" id="def-oh" oninput="onDM('oh',this.value)" /><span class="mv" id="def-oh-v">10%</span></div>
-      <div class="mr"><label>Margin</label><input type="range" min="0" max="40" step="1" id="def-mg" oninput="onDM('mg',this.value)" /><span class="mv" id="def-mg-v">20%</span></div>
-      <div class="mr"><label>Contingency</label><input type="range" min="0" max="20" step="1" id="def-ct" oninput="onDM('ct',this.value)" /><span class="mv" id="def-ct-v">5%</span></div>
-    </div>
     <div class="row-actions"><button class="btn btn-primary" onclick="saveProfile()">Save rate card</button></div>
   </div>
 </div>
 
-</div><!-- end .app -->
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal" style="display:none;">
+  <div class="modal">
+    <h3 id="modal-title">Confirm</h3>
+    <p id="modal-body"></p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-  apiKey:"AIzaSyAke1ucoAAjuw8ZvmL4jcz1ioQl6KBOZy8",
-  authDomain:"cellardoor-9e61e.firebaseapp.com",
-  projectId:"cellardoor-9e61e",
-  storageBucket:"cellardoor-9e61e.firebasestorage.app",
-  messagingSenderId:"1093404144808",
-  appId:"1:1093404144808:web:6fe01cacad8c7d2def7e9d"
-});
+firebase.initializeApp({apiKey:"AIzaSyAke1ucoAAjuw8ZvmL4jcz1ioQl6KBOZy8",authDomain:"cellardoor-9e61e.firebaseapp.com",projectId:"cellardoor-9e61e",storageBucket:"cellardoor-9e61e.firebasestorage.app",messagingSenderId:"1093404144808",appId:"1:1093404144808:web:6fe01cacad8c7d2def7e9d"});
 const auth=firebase.auth(),db=firebase.firestore();
 
-const TD={pm:{label:'Project Management / GC',templates:['Residential reno','Commercial TI','New build','Site work']},millwork:{label:'Millwork',templates:['Kitchen cabinetry','Custom built-ins','Bathroom vanity','Commercial millwork']},electrical:{label:'Electrical',templates:['Rough-in','Panel upgrade','Finish & fixtures','Commercial']},plumbing:{label:'Plumbing',templates:['Rough-in','Fixture install','Drain & supply']},drywall:{label:'Drywalling / Finishing',templates:['New construction','Reno patch & tape','Level 5 finish']},painting:{label:'Painting',templates:['Interior repaint','New construction','Exterior']},flooring:{label:'Flooring',templates:['Hardwood install','LVP / laminate','Tile','Subfloor prep']}};
+const TD={pm:{label:'Project Management / GC',templates:['Residential reno','Commercial TI','New build','Site work','Demo','Exterior']},millwork:{label:'Millwork',templates:['Kitchen cabinetry','Bathroom vanity','Custom built-ins','Commercial millwork','Closet','Laundry room']},electrical:{label:'Electrical',templates:['Rough-in','Panel upgrade','Finish & fixtures','Commercial','Lighting design']},plumbing:{label:'Plumbing',templates:['Rough-in','Fixture install','Drain & supply','Bathroom','Kitchen']},drywall:{label:'Drywalling / Finishing',templates:['New construction','Reno patch & tape','Level 5 finish','Ceiling']},painting:{label:'Painting',templates:['Interior repaint','New construction','Exterior','Stain & finish']},flooring:{label:'Flooring',templates:['Hardwood install','LVP / laminate','Tile','Subfloor prep','Carpet']}};
 const SD={pm:[{id:'sqft',label:'Sq ft',unit:'ft²'},{id:'rooms',label:'Rooms',unit:''},{id:'weeks',label:'Duration (wks)',unit:''}],millwork:[{id:'upper_lf',label:'Uppers (lf)',unit:'lf'},{id:'lower_lf',label:'Lowers (lf)',unit:'lf'},{id:'doors',label:'Doors',unit:''}],electrical:[{id:'sqft',label:'Sq ft',unit:'ft²'},{id:'circuits',label:'Circuits',unit:''},{id:'fixtures',label:'Fixtures',unit:''}],plumbing:[{id:'fixtures',label:'Fixtures',unit:''},{id:'bathrooms',label:'Bathrooms',unit:''},{id:'pipe_lf',label:'Pipe run (lf)',unit:'lf'}],drywall:[{id:'sqft_walls',label:'Wall area (ft²)',unit:'ft²'},{id:'sqft_ceil',label:'Ceiling (ft²)',unit:'ft²'}],painting:[{id:'sqft',label:'Sq ft',unit:'ft²'},{id:'coats',label:'Coats',unit:''}],flooring:[{id:'sqft',label:'Sq ft',unit:'ft²'}]};
 const DRC={pm:[{id:'labour_pm',label:'PM labour',unit:'hr',cost:95,cat:'labour'},{id:'labour_super',label:'Site supervision',unit:'hr',cost:85,cat:'labour'},{id:'mobilization',label:'Mobilization',unit:'ls',cost:350,cat:'labour'},{id:'waste_removal',label:'Waste removal',unit:'ls',cost:600,cat:'labour'},{id:'permit',label:'Permit & fees',unit:'ls',cost:1200,cat:'materials'}],millwork:[{id:'upper_box',label:'Upper cabinet box',unit:'lf',cost:180,cat:'materials'},{id:'lower_box',label:'Lower cabinet box',unit:'lf',cost:220,cat:'materials'},{id:'door_veneer',label:'Door — veneer',unit:'ea',cost:85,cat:'materials'},{id:'hinge',label:'Blum hinge',unit:'ea',cost:12,cat:'materials'},{id:'drawer_slide',label:'Blum drawer slide',unit:'pr',cost:38,cat:'materials'},{id:'labour_install',label:'Install labour',unit:'hr',cost:75,cat:'labour'},{id:'labour_fab',label:'Fabrication labour',unit:'hr',cost:68,cat:'labour'}],electrical:[{id:'wire_romex',label:'14/2 Romex coil',unit:'coil',cost:95,cat:'materials'},{id:'breaker',label:'Breaker',unit:'ea',cost:45,cat:'materials'},{id:'labour_rough',label:'Rough-in labour',unit:'hr',cost:110,cat:'labour'},{id:'labour_finish',label:'Finish labour',unit:'hr',cost:110,cat:'labour'}],plumbing:[{id:'pex_pipe',label:'PEX pipe',unit:'lf',cost:2.5,cat:'materials'},{id:'fitting',label:'Fitting (avg)',unit:'ea',cost:8,cat:'materials'},{id:'labour_rough',label:'Rough-in labour',unit:'hr',cost:120,cat:'labour'},{id:'labour_finish',label:'Fixture install labour',unit:'hr',cost:120,cat:'labour'}],drywall:[{id:'drywall_sheet',label:'Drywall 5/8"',unit:'sheet',cost:18,cat:'materials'},{id:'mud_bag',label:'Joint compound',unit:'bag',cost:22,cat:'materials'},{id:'tape_roll',label:'Tape',unit:'roll',cost:9,cat:'materials'},{id:'labour_hang',label:'Hang labour',unit:'hr',cost:65,cat:'labour'},{id:'labour_finish',label:'Finish labour',unit:'hr',cost:65,cat:'labour'}],painting:[{id:'paint_primer',label:'Primer',unit:'gal',cost:55,cat:'materials'},{id:'paint_finish',label:'Finish paint',unit:'gal',cost:65,cat:'materials'},{id:'labour_painter',label:'Painter labour',unit:'hr',cost:65,cat:'labour'},{id:'masking',label:'Masking & prep',unit:'ls',cost:400,cat:'materials'}],flooring:[{id:'flooring_mat',label:'Flooring material',unit:'sqft',cost:6.5,cat:'materials'},{id:'underlayment',label:'Underlayment',unit:'sqft',cost:0.85,cat:'materials'},{id:'labour_install',label:'Install labour',unit:'sqft',cost:3.5,cat:'labour'},{id:'transitions',label:'Transitions / trim',unit:'ls',cost:320,cat:'materials'}]};
 
@@ -294,17 +331,49 @@ function dvd(trade,sp,rc){
   if(trade==='painting'){const sq=s.sqft||0,co=s.coats||2,pg=Math.ceil(sq/350),fg=Math.ceil(sq*co/350);if(rcm['paint_primer'])items.push({rk:'paint_primer',qty:pg,desc:`Primer — ${pg} gal`});if(rcm['paint_finish'])items.push({rk:'paint_finish',qty:fg,desc:`Finish paint — ${fg} gal`});if(rcm['labour_painter'])items.push({rk:'labour_painter',qty:Math.ceil(sq/80),desc:`Labour — ${Math.ceil(sq/80)} hrs`});}
   if(trade==='flooring'){const sq=s.sqft||0,ms=Math.ceil(sq*1.08);if(rcm['flooring_mat'])items.push({rk:'flooring_mat',qty:ms,desc:`Flooring — ${ms} sqft (8% waste)`});if(rcm['underlayment'])items.push({rk:'underlayment',qty:ms,desc:`Underlayment — ${ms} sqft`});if(rcm['labour_install'])items.push({rk:'labour_install',qty:sq,desc:`Install — ${sq} sqft`});}
   if(trade==='millwork'){const u=s.upper_lf||0,l=s.lower_lf||0,d=s.doors||Math.ceil((u+l)/1.5);if(rcm['upper_box'])items.push({rk:'upper_box',qty:u,desc:`Upper boxes — ${u} lf`});if(rcm['lower_box'])items.push({rk:'lower_box',qty:l,desc:`Lower boxes — ${l} lf`});if(rcm['door_veneer'])items.push({rk:'door_veneer',qty:d,desc:`Doors — ${d} ea`});if(rcm['hinge'])items.push({rk:'hinge',qty:d*2,desc:`Hinges — ${d*2} ea`});if(rcm['labour_install'])items.push({rk:'labour_install',qty:Math.ceil((u+l)*1.5),desc:`Install labour — ${Math.ceil((u+l)*1.5)} hrs`});}
-  if(trade==='electrical'){const ci=s.circuits||0,fi=s.fixtures||0,sq=s.sqft||0;if(rcm['wire_romex'])items.push({rk:'wire_romex',qty:Math.ceil(sq/200),desc:`Romex — ${Math.ceil(sq/200)} coils`});if(rcm['labour_rough'])items.push({rk:'labour_rough',qty:Math.ceil(ci*2.5),desc:`Rough-in — ${Math.ceil(ci*2.5)} hrs`});if(rcm['labour_finish'])items.push({rk:'labour_finish',qty:Math.ceil(fi*0.75),desc:`Finish — ${Math.ceil(fi*0.75)} hrs`});}
+  if(trade==='electrical'){const ci=s.circuits||0,fi=s.fixtures||0,sq=s.sqft||0;if(rcm['wire_romex'])items.push({rk:'wire_romex',qty:Math.ceil(sq/200)||1,desc:`Romex — ${Math.ceil(sq/200)||1} coils`});if(rcm['labour_rough'])items.push({rk:'labour_rough',qty:Math.ceil(ci*2.5)||0,desc:`Rough-in — ${Math.ceil(ci*2.5)||0} hrs`});if(rcm['labour_finish'])items.push({rk:'labour_finish',qty:Math.ceil(fi*0.75)||0,desc:`Finish — ${Math.ceil(fi*0.75)||0} hrs`});}
   if(trade==='plumbing'){const fi=s.fixtures||0,lf=s.pipe_lf||fi*20;if(rcm['pex_pipe'])items.push({rk:'pex_pipe',qty:lf,desc:`PEX pipe — ${lf} lf`});if(rcm['labour_rough'])items.push({rk:'labour_rough',qty:fi*3,desc:`Rough-in — ${fi*3} hrs`});if(rcm['labour_finish'])items.push({rk:'labour_finish',qty:Math.ceil(fi*1.5),desc:`Fixture install — ${Math.ceil(fi*1.5)} hrs`});}
   if(trade==='pm'){const wk=s.weeks||1;if(rcm['labour_pm'])items.push({rk:'labour_pm',qty:wk*10,desc:`PM hours — ${wk*10} hrs`});if(rcm['labour_super'])items.push({rk:'labour_super',qty:wk*20,desc:`Supervision — ${wk*20} hrs`});if(rcm['mobilization'])items.push({rk:'mobilization',qty:1,desc:'Mobilization'});if(rcm['waste_removal'])items.push({rk:'waste_removal',qty:1,desc:'Waste removal'});}
   return items;
 }
 
-let CU=null,UP=null,jobs=[],CJ=null,ajt='scope',jUnsub=null,saveTmr=null;
+let CU=null,UP=null,jobs=[],CJ=null,ajt='scope',jUnsub=null,saveTmr=null,listTab='active',showPicker=false,pickerTab='rate';
 const fmt=n=>'$'+Math.round(n).toLocaleString();
+const DAY=86400000;
 
 function flash(){const d=document.getElementById('sdot');d.classList.add('on');setTimeout(()=>d.classList.remove('on'),1200);}
-function debSave(j){clearTimeout(saveTmr);saveTmr=setTimeout(()=>{if(!CU)return;const{id,...d}=j;db.collection('jobs').doc(id).set(d).then(flash);},900);}
+function debSave(j){clearTimeout(saveTmr);saveTmr=setTimeout(async()=>{if(!CU||!j)return;try{const{id,...d}=j;await db.collection('jobs').doc(id).set(d);flash();}catch(e){console.error('Save error:',e);}},900);}
+
+function daysLeft(createdAt){
+  if(!createdAt)return null;
+  const ms=createdAt.toMillis?createdAt.toMillis():createdAt;
+  const diff=30-(Date.now()-ms)/DAY;
+  return Math.ceil(diff);
+}
+
+function countdownBadge(job){
+  if(job.status==='approved')return'';
+  const d=daysLeft(job.createdAt);
+  if(d===null)return'';
+  if(d<=0)return`<span class="countdown countdown-exp">Expired</span>`;
+  if(d<=7)return`<span class="countdown countdown-warn">${d}d left</span>`;
+  return`<span class="countdown countdown-ok">${d}d left</span>`;
+}
+
+function isDeferred(job){
+  if(job.status==='approved')return false;
+  const d=daysLeft(job.createdAt);
+  return d!==null&&d<=0;
+}
+
+// MODAL
+function showModal(title,body,onConfirm){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').textContent=body;
+  document.getElementById('modal-confirm').onclick=()=>{closeModal();onConfirm();};
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
 
 auth.onAuthStateChanged(async u=>{
   if(u){CU=u;renderNav();await loadProfile();subJobs();go('s-jobs');}
@@ -313,6 +382,7 @@ auth.onAuthStateChanged(async u=>{
 
 function doSignIn(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(console.error);}
 function doSignOut(){auth.signOut();}
+function goHome(){if(CU)go('s-jobs');else go('s-signin');}
 
 function renderNav(){
   const el=document.getElementById('tnav');
@@ -323,9 +393,13 @@ function renderNav(){
 
 async function loadProfile(){
   const doc=await db.collection('users').doc(CU.uid).get();
-  if(doc.exists){UP=doc.data();if(!UP.rateCards)UP.rateCards=JSON.parse(JSON.stringify(DRC));}
-  else{UP={trade:'millwork',defaultOverhead:10,defaultMargin:20,defaultContingency:5,rateCards:JSON.parse(JSON.stringify(DRC)),company:{name:'',trade:'',email:'',phone:'',loc:''}};await db.collection('users').doc(CU.uid).set(UP);}
+  if(doc.exists){UP=doc.data();if(!UP.rateCards)UP.rateCards=JSON.parse(JSON.stringify(DRC));if(!UP.estPrefix)UP.estPrefix='EST';if(!UP.estCounter)UP.estCounter=1;}
+  else{UP={trade:'millwork',defaultOverhead:10,defaultMargin:20,defaultContingency:5,estPrefix:'EST',estCounter:1,rateCards:JSON.parse(JSON.stringify(DRC)),company:{name:'',trade:'',email:'',phone:'',loc:''}};await db.collection('users').doc(CU.uid).set(UP);}
 }
+
+function nextEstNum(){return`${UP?.estPrefix||'EST'}-${new Date().getFullYear()}-${String(UP?.estCounter||1).padStart(3,'0')}`;}
+
+async function bumpEstCounter(){if(!UP)return;UP.estCounter=(UP.estCounter||1)+1;await db.collection('users').doc(CU.uid).set(UP);}
 
 function subJobs(){
   if(jUnsub)jUnsub();
@@ -342,10 +416,44 @@ function go(id){
   if(id==='s-newjob')renderNjForm();
 }
 
+function setListTab(tab){
+  listTab=tab;
+  document.getElementById('lt-active').classList.toggle('active',tab==='active');
+  document.getElementById('lt-deferred').classList.toggle('active',tab==='deferred');
+  renderJobs();
+}
+
 function renderJobs(){
   const el=document.getElementById('job-list');
-  if(!jobs.length){el.innerHTML='<div class="empty">No jobs yet. Create your first one.</div>';return;}
-  el.innerHTML=jobs.map(j=>`<div class="job-item" onclick="openJob('${j.id}')"><div><div class="jname">${j.name}</div><div class="jsub">${j.client} · ${TD[j.trade]?.label}</div></div><div style="display:flex;align-items:center;gap:1rem;">${j.locked?'<span class="badge bl">locked</span>':'<span class="badge '+(j.status==='progress'?'bp':j.status==='review'?'br':j.status==='approved'?'ba':'bd')+'">'+(j.status==='progress'?'in progress':j.status)+'</span>'}<span style="font-weight:500;font-size:15px;font-family:\'DM Serif Display\',serif;">${fmt(calcTotal(j))}</span></div></div>`).join('');
+  const search=(document.getElementById('job-search')?.value||'').toLowerCase();
+  const sort=document.getElementById('job-sort')?.value||'newest';
+  let list=jobs.filter(j=>{
+    const def=isDeferred(j);
+    if(listTab==='active'&&def)return false;
+    if(listTab==='deferred'&&!def)return false;
+    if(search&&!j.name.toLowerCase().includes(search)&&!j.client.toLowerCase().includes(search))return false;
+    return true;
+  });
+  list.sort((a,b)=>{
+    if(sort==='oldest')return(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0);
+    if(sort==='high')return calcTotal(b)-calcTotal(a);
+    if(sort==='low')return calcTotal(a)-calcTotal(b);
+    return(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0);
+  });
+  document.getElementById('new-job-btn').style.display=listTab==='active'?'flex':'none';
+  if(!list.length){el.innerHTML=`<div class="empty">${listTab==='deferred'?'No deferred estimates.':'No jobs yet. Create your first one.'}</div>`;return;}
+  const dateStr=ts=>{if(!ts)return'';const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});};
+  el.innerHTML=list.map(j=>`<div class="job-item" onclick="openJob('${j.id}')">
+    <div>
+      <div class="jname">${j.name}</div>
+      <div class="jsub">${j.client} · ${TD[j.trade]?.label} · ${dateStr(j.createdAt)}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;justify-content:flex-end;">
+      ${countdownBadge(j)}
+      ${j.locked?'<span class="badge bl">locked</span>':j.status==='approved'?'<span class="badge ba">approved</span>':j.status==='progress'?'<span class="badge bp">in progress</span>':'<span class="badge bd">draft</span>'}
+      <span style="font-weight:500;font-size:15px;font-family:'DM Serif Display',serif;">${fmt(calcTotal(j))}</span>
+    </div>
+  </div>`).join('');
 }
 
 function renderNjForm(){
@@ -354,22 +462,57 @@ function renderNjForm(){
   if(UP)sel.value=UP.trade||'millwork';
   renderNjChips();
 }
-function renderNjChips(){const t=document.getElementById('nj-trade').value;document.getElementById('nj-chips').innerHTML=(TD[t]?.templates||[]).map((tp,i)=>`<button class="chip ${i===0?'on':''}" onclick="selChip(this)">${tp}</button>`).join('');}
-function selChip(el){el.closest('.chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+
+function renderNjChips(){
+  const t=document.getElementById('nj-trade').value;
+  document.getElementById('nj-chips').innerHTML=(TD[t]?.templates||[]).map(tp=>`<button class="chip" onclick="selChip(this)">${tp}</button>`).join('');
+}
+
+function selChip(el){el.classList.toggle('on');}
+
+function addCustomType(){
+  const inp=document.getElementById('nj-custom-type');
+  const val=inp.value.trim();if(!val)return;
+  const chips=document.getElementById('nj-chips');
+  const btn=document.createElement('button');
+  btn.className='chip on';btn.textContent=val;
+  btn.onclick=function(){selChip(this);};
+  chips.appendChild(btn);
+  inp.value='';
+}
 
 async function createJob(){
   const name=document.getElementById('nj-name').value.trim();
   const client=document.getElementById('nj-client').value.trim();
   const trade=document.getElementById('nj-trade').value;
   if(!name){document.getElementById('nj-name').focus();return;}
-  const chip=document.querySelector('#nj-chips .chip.on');
-  const template=chip?chip.textContent:TD[trade].templates[0];
+  const selectedChips=[...document.querySelectorAll('#nj-chips .chip.on')].map(c=>c.textContent);
+  const template=selectedChips.length?selectedChips.join(', '):(TD[trade].templates[0]);
   const sp={};(SD[trade]||[]).forEach(s=>{sp[s.id]=0;});
-  const j={ownerId:CU.uid,name,client:client||'No client',trade,template,status:'draft',locked:false,spatial:sp,manualItems:[],overhead:UP?.defaultOverhead||10,margin:UP?.defaultMargin||20,contingency:UP?.defaultContingency||5,trades:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-  const ref=await db.collection('jobs').add(j);
+  const estNum=nextEstNum();
+  const j={ownerId:CU.uid,name,client:client||'No client',trade,template,status:'draft',locked:false,spatial:sp,manualItems:[],overhead:UP?.defaultOverhead||10,margin:UP?.defaultMargin||20,contingency:UP?.defaultContingency||5,trades:[],estNum,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  // Optimistic — navigate immediately
+  const tempId='temp_'+Date.now();
+  j.id=tempId;
+  jobs.unshift(j);
+  CJ=j;
   document.getElementById('nj-name').value='';
   document.getElementById('nj-client').value='';
-  j.id=ref.id;openJob(ref.id);
+  document.getElementById('jd-eye').textContent=TD[CJ.trade]?.label;
+  document.getElementById('jd-name').textContent=CJ.name;
+  document.getElementById('jd-meta').textContent=CJ.client+' · '+CJ.template;
+  document.getElementById('jd-countdown').innerHTML='';
+  renderLockBtn();switchTab('scope');go('s-job');
+  // Save in background
+  try{
+    const{id,...data}=j;
+    const ref=await db.collection('jobs').add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    CJ.id=ref.id;
+    const idx=jobs.findIndex(x=>x.id===tempId);
+    if(idx>-1)jobs[idx].id=ref.id;
+    await bumpEstCounter();
+    flash();
+  }catch(e){console.error('Job create error:',e);}
 }
 
 function openJob(id){
@@ -377,10 +520,11 @@ function openJob(id){
   document.getElementById('jd-eye').textContent=TD[CJ.trade]?.label;
   document.getElementById('jd-name').textContent=CJ.name;
   document.getElementById('jd-meta').textContent=CJ.client+' · '+CJ.template;
+  document.getElementById('jd-countdown').innerHTML=countdownBadge(CJ);
   renderLockBtn();switchTab('scope');go('s-job');
 }
 
-function renderLockBtn(){document.getElementById('lock-lbl').textContent=CJ.locked?'Rates locked':'Live rates';document.getElementById('lock-btn').classList.toggle('locked',CJ.locked);}
+function renderLockBtn(){document.getElementById('lock-lbl').textContent=CJ.locked?'Rates locked':'Live rates';document.getElementById('lock-btn').classList.toggle('locked',!!CJ.locked);}
 function toggleLock(){CJ.locked=!CJ.locked;renderLockBtn();debSave(CJ);if(ajt==='scope')renderScope();}
 
 function renderTabs(){
@@ -404,7 +548,12 @@ function getRC(){return UP?(UP.rateCards||{})[CJ.trade]||DRC[CJ.trade]||[]:DRC[C
 function getItems(){
   const rc=getRC(),rcm={};rc.forEach(r=>{rcm[r.id]=r;});
   const dv=dvd(CJ.trade,CJ.spatial||{},rc);
-  const dl=dv.map(d=>{const rate=rcm[d.rk];const cost=CJ.locked&&CJ._lr&&CJ._lr[d.rk]!==undefined?CJ._lr[d.rk]:(rate?rate.cost:0);return{id:'dv_'+d.rk,desc:d.desc,qty:d.qty,unit:rate?rate.unit:'',cost,active:true,derived:true,rk:d.rk};});
+  const dl=dv.map(d=>{
+    const rate=rcm[d.rk];
+    const cost=CJ.locked&&CJ._lr&&CJ._lr[d.rk]!==undefined?CJ._lr[d.rk]:(rate?rate.cost:0);
+    const qty=CJ._dq&&CJ._dq[d.rk]!==undefined?CJ._dq[d.rk]:d.qty;
+    return{id:'dv_'+d.rk,desc:d.desc,qty,unit:rate?rate.unit:'',cost,active:true,derived:true,rk:d.rk};
+  });
   return[...dl,...(CJ.manualItems||[])];
 }
 
@@ -412,7 +561,11 @@ function calcSub(j){
   const rc=UP?(UP.rateCards||{})[j.trade]||DRC[j.trade]||[]:DRC[j.trade]||[];
   const rcm={};rc.forEach(r=>{rcm[r.id]=r;});
   const dv=dvd(j.trade,j.spatial||{},rc);
-  const ds=dv.reduce((s,d)=>{const cost=j.locked&&j._lr&&j._lr[d.rk]!==undefined?j._lr[d.rk]:(rcm[d.rk]?.cost||0);return s+d.qty*cost;},0);
+  const ds=dv.reduce((s,d)=>{
+    const cost=j.locked&&j._lr&&j._lr[d.rk]!==undefined?j._lr[d.rk]:(rcm[d.rk]?.cost||0);
+    const qty=j._dq&&j._dq[d.rk]!==undefined?j._dq[d.rk]:d.qty;
+    return s+qty*cost;
+  },0);
   const ms=(j.manualItems||[]).filter(i=>i.active).reduce((s,i)=>s+(i.qty||0)*(i.cost||0),0);
   return ds+ms;
 }
@@ -421,46 +574,108 @@ function calcTotal(j){const sub=calcSub(j),mk=sub*((j.overhead+j.margin)/100),ct
 
 function renderScope(){
   const sp=SD[CJ.trade]||[];
-  let html=`<div class="card"><div class="section-title">Spatial inputs <span style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">quantities auto-calculate</span></div><div class="sp-grid">`;
+  let html=`<div class="card"><div class="section-title">Spatial inputs <span style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">quantities auto-calculate from your rate card</span></div><div class="sp-grid">`;
   sp.forEach(s=>{html+=`<div class="sp-item"><label>${s.label}${s.unit?' ('+s.unit+')':''}</label><input type="number" min="0" value="${CJ.spatial?.[s.id]||0}" onchange="updSp('${s.id}',this.value)" /></div>`;});
   html+=`</div></div>`;
+
   const items=getItems();
   const rows=items.map((item)=>`<tr>
     <td><input type="checkbox" class="lic" ${item.active?'checked':''} ${item.derived?'disabled':''} onchange="togLI('${item.id}')" /></td>
     <td><span style="font-size:13px;">${item.desc}</span>${item.derived?' <span class="auto-tag">auto</span>':''}</td>
-    <td><input type="number" value="${item.qty}" min="0" step="0.01" ${item.derived?'disabled':''} onchange="updLI('${item.id}','qty',this.value)" style="width:65px;${item.derived?'opacity:0.45;':''}" /></td>
+    <td><input type="number" value="${item.qty}" min="0" step="0.01" onchange="${item.derived?'updDQ(\''+item.rk+'\',this.value)':'updLI(\''+item.id+'\',\'qty\',this.value)'}" style="width:65px;" /></td>
     <td style="color:var(--muted);font-size:13px;">${item.unit}</td>
-    <td><input type="number" value="${item.cost.toFixed(2)}" min="0" step="0.01" ${CJ.locked&&item.derived?'disabled':''} onchange="${item.derived?'updLR(\''+item.rk+'\',this.value)':'updLI(\''+item.id+'\',\'cost\',this.value)'}" style="width:80px;" /></td>
+    <td><span class="locked-cost">${fmt(item.cost)}</span></td>
     <td style="font-weight:500;font-size:13px;">${item.active?fmt(item.qty*item.cost):'—'}</td>
     <td>${!item.derived?`<button style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;" onclick="remLI('${item.id}')">×</button>`:''}</td>
   </tr>`).join('');
+
   const sub=calcSub(CJ),mk=sub*((CJ.overhead+CJ.margin)/100),ct=(sub+mk)*(CJ.contingency/100),tot=sub+mk+ct;
-  html+=`<div class="card"><div class="section-title">Line items <button class="btn btn-sm" onclick="addLI()" style="font-size:11px;padding:3px 9px;">+ Add</button></div>
-    <table class="li-table"><thead><tr><th style="width:20px;"></th><th>Description</th><th>Qty</th><th>Unit</th><th>Unit cost</th><th>Total</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+
+  html+=`<div class="card">
+    <div class="section-title">Line items <button class="btn btn-sm" onclick="togglePicker()" style="font-size:11px;padding:3px 9px;">+ Add</button></div>
+    <table class="li-table">
+      <thead><tr><th style="width:20px;"></th><th>Description</th><th>Qty</th><th>Unit</th><th>Unit cost</th><th>Total</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div id="li-picker-wrap"></div>
     <div class="tot">
-      <div class="mr"><label>Overhead</label><input type="range" min="0" max="30" step="1" value="${CJ.overhead}" oninput="updMg('overhead',this.value,this)" /><span class="mv">${CJ.overhead}%</span></div>
-      <div class="mr"><label>Margin</label><input type="range" min="0" max="40" step="1" value="${CJ.margin}" oninput="updMg('margin',this.value,this)" /><span class="mv">${CJ.margin}%</span></div>
-      <div class="mr"><label>Contingency</label><input type="range" min="0" max="20" step="1" value="${CJ.contingency}" oninput="updMg('contingency',this.value,this)" /><span class="mv">${CJ.contingency}%</span></div>
       <div class="trow"><span>Subtotal</span><span id="st-s">${fmt(sub)}</span></div>
-      <div class="trow"><span>Overhead + margin</span><span id="st-m">${fmt(mk)}</span></div>
-      <div class="trow"><span>Contingency</span><span id="st-c">${fmt(ct)}</span></div>
       <div class="trow grand"><span>My scope</span><span id="st-t">${fmt(tot)}</span></div>
-    </div></div>`;
+    </div>
+  </div>`;
   document.getElementById('tab-scope').innerHTML=html;
+  if(showPicker)renderPicker();
+}
+
+function togglePicker(){showPicker=!showPicker;const w=document.getElementById('li-picker-wrap');if(!w)return;if(showPicker)renderPicker();else w.innerHTML='';}
+
+function renderPicker(){
+  const w=document.getElementById('li-picker-wrap');if(!w)return;
+  const rc=getRC();
+  const rateItems=rc.map((r,i)=>`<div class="rc-pick-item" onclick="pickRate(${i})"><div>${r.label}</div><span>${fmt(r.cost)} / ${r.unit}</span></div>`).join('');
+  const tradeItems=(CJ.trades||[]).length?
+    (CJ.trades||[]).map((t,i)=>`<div class="rc-pick-item" onclick="pickTrade(${i})"><div>${t.name}</div><span>${t.contact||''}</span></div>`).join(''):
+    '<div style="padding:8px 12px;font-size:13px;color:var(--muted);">No trades added yet. Add trades in the Trades tab first.</div>';
+
+  w.innerHTML=`<div class="li-picker">
+    <div class="li-picker-tabs">
+      <button class="li-picker-tab ${pickerTab==='rate'?'active':''}" onclick="setPickerTab('rate')">Rate card</button>
+      <button class="li-picker-tab ${pickerTab==='trade'?'active':''}" onclick="setPickerTab('trade')">Trade</button>
+      <button class="li-picker-tab ${pickerTab==='unique'?'active':''}" onclick="setPickerTab('unique')">Unique item</button>
+    </div>
+    <div id="picker-body">
+      ${pickerTab==='rate'?rateItems:''}
+      ${pickerTab==='trade'?tradeItems:''}
+      ${pickerTab==='unique'?`<div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <div class="g2"><div><label class="fl">Description</label><input type="text" id="u-desc" placeholder="Item description" /></div><div class="g2"><div><label class="fl">Qty</label><input type="number" id="u-qty" value="1" min="0" style="width:100%;" /></div><div><label class="fl">Unit</label><input type="text" id="u-unit" placeholder="ls" /></div></div></div>
+        <div class="row-actions" style="margin-top:0.25rem;"><button class="btn btn-sm" onclick="addUnique()">Add item</button></div>
+      </div>`:''}
+    </div>
+  </div>`;
+}
+
+function setPickerTab(tab){pickerTab=tab;renderPicker();}
+
+function pickRate(i){
+  const rc=getRC();const r=rc[i];if(!r)return;
+  if(!CJ.manualItems)CJ.manualItems=[];
+  CJ.manualItems.push({id:'m_'+Date.now(),desc:r.label,qty:1,unit:r.unit,cost:r.cost,active:true,derived:false});
+  debSave(CJ);showPicker=false;renderScope();
+}
+
+function pickTrade(i){
+  const t=(CJ.trades||[])[i];if(!t)return;
+  if(!CJ.manualItems)CJ.manualItems=[];
+  CJ.manualItems.push({id:'m_'+Date.now(),desc:t.name+' — estimate',qty:1,unit:'ls',cost:t.subtotal||0,active:true,derived:false});
+  debSave(CJ);showPicker=false;renderScope();
+}
+
+function addUnique(){
+  const desc=document.getElementById('u-desc')?.value.trim();
+  const qty=parseFloat(document.getElementById('u-qty')?.value)||1;
+  const unit=document.getElementById('u-unit')?.value.trim()||'ls';
+  if(!desc)return;
+  if(!CJ.manualItems)CJ.manualItems=[];
+  CJ.manualItems.push({id:'m_'+Date.now(),desc,qty,unit,cost:0,active:true,derived:false});
+  debSave(CJ);showPicker=false;renderScope();
 }
 
 function updSp(k,v){if(!CJ.spatial)CJ.spatial={};CJ.spatial[k]=parseFloat(v)||0;renderScope();debSave(CJ);}
-function updMg(k,v,el){CJ[k]=parseInt(v);el.nextElementSibling.textContent=v+'%';const sub=calcSub(CJ),mk=sub*((CJ.overhead+CJ.margin)/100),ct=(sub+mk)*(CJ.contingency/100);const s=document.getElementById('st-s');if(s){document.getElementById('st-s').textContent=fmt(sub);document.getElementById('st-m').textContent=fmt(mk);document.getElementById('st-c').textContent=fmt(ct);document.getElementById('st-t').textContent=fmt(sub+mk+ct);}debSave(CJ);}
+function updDQ(rk,v){if(!CJ._dq)CJ._dq={};CJ._dq[rk]=parseFloat(v)||0;debSave(CJ);const sub=calcSub(CJ),mk=sub*((CJ.overhead+CJ.margin)/100),ct=(sub+mk)*(CJ.contingency/100);const ss=document.getElementById('st-s');if(ss){ss.textContent=fmt(sub);document.getElementById('st-t').textContent=fmt(sub+mk+ct);}}
 function togLI(id){const m=(CJ.manualItems||[]).find(i=>i.id===id);if(m){m.active=!m.active;debSave(CJ);renderScope();}}
 function updLI(id,k,v){const m=(CJ.manualItems||[]).find(i=>i.id===id);if(m){m[k]=k==='desc'||k==='unit'?v:parseFloat(v)||0;debSave(CJ);}}
 function remLI(id){CJ.manualItems=(CJ.manualItems||[]).filter(i=>i.id!==id);debSave(CJ);renderScope();}
-function addLI(){if(!CJ.manualItems)CJ.manualItems=[];CJ.manualItems.push({id:'m_'+Date.now(),desc:'New item',qty:1,unit:'ls',cost:0,active:true,derived:false});debSave(CJ);renderScope();}
-function updLR(rk,v){if(!CJ._lr)CJ._lr={};CJ._lr[rk]=parseFloat(v)||0;debSave(CJ);}
 
 function renderTrades(){
   const trades=CJ.trades||[];
   let html=trades.length===0?'<div class="empty" style="padding:1.5rem 0;">No trades yet.</div>':
-    trades.map((t,i)=>`<div class="trade-sec"><div class="trade-sec-hdr"><div><div style="font-size:14px;font-weight:500;">${t.name}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">${t.contact||'No contact'}</div></div><div style="display:flex;align-items:center;gap:10px;"><input type="number" value="${t.subtotal||0}" min="0" style="width:110px;font-size:14px;font-weight:500;" onchange="updTrade(${i},'subtotal',this.value)" /><button style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;" onclick="remTrade(${i})">×</button></div></div></div>`).join('');
+    trades.map((t,i)=>`<div class="trade-sec"><div class="trade-sec-hdr">
+      <div><div style="font-size:14px;font-weight:500;">${t.name}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">${t.contact||'No contact'}</div></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input type="number" value="${t.subtotal||0}" min="0" style="width:110px;font-size:14px;font-weight:500;" onchange="updTrade(${i},'subtotal',this.value)" />
+        <button style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;" onclick="remTrade(${i})">×</button>
+      </div>
+    </div></div>`).join('');
   html+=`<div class="inv-box"><div class="section-title" style="margin-bottom:0;">Add a trade</div><div class="inv-row"><input type="text" id="inv-n" placeholder="Trade / company name" /><input type="text" id="inv-c" placeholder="Contact info" /><button class="btn btn-sm" onclick="addTrade()">Add</button></div></div>`;
   document.getElementById('tab-trades').innerHTML=html;
 }
@@ -471,6 +686,7 @@ function remTrade(i){CJ.trades.splice(i,1);debSave(CJ);renderTrades();renderTabs
 
 function renderExport(){
   const co=UP?.company||{};
+  const estNum=CJ.estNum||nextEstNum();
   document.getElementById('tab-export').innerHTML=`<div class="ex-wrap">
     <div>
       <div class="card">
@@ -483,14 +699,13 @@ function renderExport(){
         </div>
         <div class="fg"><label class="fl">Location</label><input type="text" id="ex-lo" value="${co.loc||''}" oninput="updPrev()" /></div>
         <div class="fg"><label class="fl">Client email</label><input type="text" id="ex-ce" value="${CJ.clientEmail||''}" oninput="updPrev()" /></div>
-        <div class="fg"><label class="fl">Estimate #</label><input type="text" id="ex-en" value="${CJ.estNum||'EST-'+new Date().getFullYear()+'-001'}" oninput="updPrev()" /></div>
+        <div class="fg"><label class="fl">Estimate #</label><input type="text" id="ex-en" value="${estNum}" oninput="updPrev()" /></div>
       </div>
       <div class="card">
         <div class="section-title">Options</div>
         <div class="tog-row"><div><span>Line items</span><small>Full scope breakdown</small></div><button class="tog on" id="tog-li" onclick="this.classList.toggle('on');updPrev()"></button></div>
         <div class="tog-row"><div><span>Trade sections</span><small>Connected trade subtotals</small></div><button class="tog on" id="tog-tr" onclick="this.classList.toggle('on');updPrev()"></button></div>
-        <div class="tog-row"><div><span>Margin detail</span><small>Overhead, margin, contingency</small></div><button class="tog" id="tog-mg" onclick="this.classList.toggle('on');updPrev()"></button></div>
-        <div class="tog-row"><div><span>Approve button</span><small>One-click client reply</small></div><button class="tog on" id="tog-ap" onclick="this.classList.toggle('on');updPrev()"></button></div>
+        <div class="tog-row"><div><span>Approve button</span><small>Double-click to confirm</small></div><button class="tog on" id="tog-ap" onclick="this.classList.toggle('on');updPrev()"></button></div>
         <div class="tog-row"><div><span>Validity notice</span><small>Valid for 30 days</small></div><button class="tog on" id="tog-vl" onclick="this.classList.toggle('on');updPrev()"></button></div>
       </div>
       <div class="row-actions">
@@ -506,7 +721,7 @@ function renderExport(){
   updPrev();
 }
 
-function exV(){return{cn:document.getElementById('ex-cn')?.value||'',ct:document.getElementById('ex-ct')?.value||'',em:document.getElementById('ex-em')?.value||'',ph:document.getElementById('ex-ph')?.value||'',lo:document.getElementById('ex-lo')?.value||'',ce:document.getElementById('ex-ce')?.value||'',en:document.getElementById('ex-en')?.value||'',li:document.getElementById('tog-li')?.classList.contains('on'),tr:document.getElementById('tog-tr')?.classList.contains('on'),mg:document.getElementById('tog-mg')?.classList.contains('on'),ap:document.getElementById('tog-ap')?.classList.contains('on'),vl:document.getElementById('tog-vl')?.classList.contains('on')};}
+function exV(){return{cn:document.getElementById('ex-cn')?.value||'',ct:document.getElementById('ex-ct')?.value||'',em:document.getElementById('ex-em')?.value||'',ph:document.getElementById('ex-ph')?.value||'',lo:document.getElementById('ex-lo')?.value||'',ce:document.getElementById('ex-ce')?.value||'',en:document.getElementById('ex-en')?.value||'',li:document.getElementById('tog-li')?.classList.contains('on'),tr:document.getElementById('tog-tr')?.classList.contains('on'),ap:document.getElementById('tog-ap')?.classList.contains('on'),vl:document.getElementById('tog-vl')?.classList.contains('on')};}
 
 function buildEst(v,forExport){
   const sub=calcSub(CJ),mk=sub*((CJ.overhead+CJ.margin)/100),ct=(sub+mk)*(CJ.contingency/100),myt=sub+mk+ct;
@@ -517,18 +732,29 @@ function buildEst(v,forExport){
   const lrows=v.li?items.map(i=>`<tr><td style="padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px;color:#333;">${i.desc}</td><td style="padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:12px;color:#999;text-align:right;">${i.qty} ${i.unit}</td><td style="padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:12px;color:#999;text-align:right;">${fmt(i.cost)}</td><td style="padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px;font-weight:600;color:#111;text-align:right;">${fmt(i.qty*i.cost)}</td></tr>`).join(''):'';
   const lsec=v.li?`<div style="margin-bottom:2rem;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:#999;border-bottom:1px solid #e0e0e0;padding-bottom:6px;margin-bottom:4px;">Scope — ${v.cn}</div><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:5px 0;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#ccc;border-bottom:1px solid #ebebeb;">Description</th><th style="text-align:right;padding:5px 0;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#ccc;border-bottom:1px solid #ebebeb;">Qty</th><th style="text-align:right;padding:5px 0;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#ccc;border-bottom:1px solid #ebebeb;">Unit cost</th><th style="text-align:right;padding:5px 0;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#ccc;border-bottom:1px solid #ebebeb;">Total</th></tr></thead><tbody>${lrows}</tbody></table></div>`:'';
   const tsec=v.tr&&(CJ.trades||[]).length?`<div style="margin-bottom:2rem;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:#999;border-bottom:1px solid #e0e0e0;padding-bottom:6px;margin-bottom:12px;">Connected trades</div>${(CJ.trades||[]).map(t=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5f5f5;font-size:13px;"><span style="color:#333;">${t.name}</span><span style="font-weight:600;color:#111;">${fmt(t.subtotal||0)}</span></div>`).join('')}</div>`:'';
-  const mgrows=v.mg?`<tr><td style="padding:4px 0;font-size:13px;color:#999;">Overhead + margin (${CJ.overhead+CJ.margin}%)</td><td style="padding:4px 0;font-size:13px;color:#999;text-align:right;">${fmt(mk)}</td></tr><tr><td style="padding:4px 0;font-size:13px;color:#999;">Contingency (${CJ.contingency}%)</td><td style="padding:4px 0;font-size:13px;color:#999;text-align:right;">${fmt(ct)}</td></tr>`:'';
   const trow=v.tr&&(CJ.trades||[]).length?`<tr><td style="padding:4px 0;font-size:13px;color:#999;">Trades total</td><td style="padding:4px 0;font-size:13px;color:#999;text-align:right;">${fmt(tsub)}</td></tr>`:'';
-  const apbtn=v.ap?`<div style="text-align:center;margin:2rem 0;"><a href="mailto:${v.em}?subject=Approved — ${v.en}: ${CJ.name}&body=Hi,%0A%0AI approve estimate ${v.en} for ${CJ.name} totalling ${fmt(grand)}.%0A%0AThanks,%0A${CJ.client}" style="display:inline-block;background:#1A1917;color:#F7F6F2;text-decoration:none;padding:12px 32px;border-radius:6px;font-size:14px;font-weight:600;font-family:Arial,sans-serif;">Approve estimate →</a></div>`:'';
+
+  // Double-click approve button
+  const apbtn=v.ap?`<div style="text-align:center;margin:2rem 0;">
+    <p style="font-size:12px;color:#999;margin-bottom:8px;font-family:Arial,sans-serif;">Double-click to approve</p>
+    <a href="mailto:${v.em}?subject=Approved — ${v.en}: ${CJ.name}&body=Hi,%0A%0AI approve estimate ${v.en} for ${CJ.name} totalling ${fmt(grand)}.%0A%0AThanks,%0A${CJ.client}"
+      ondblclick="this.style.background='#2D5A3D';this.textContent='Approved ✓'"
+      style="display:inline-block;background:#1A1917;color:#F7F6F2;text-decoration:none;padding:12px 32px;border-radius:6px;font-size:14px;font-weight:600;font-family:Arial,sans-serif;user-select:none;">
+      Approve estimate
+    </a>
+  </div>`:'';
+
   const pbtn=forExport?`<div style="text-align:center;margin-bottom:1.5rem;"><button onclick="window.print()" style="background:transparent;border:1px solid #ccc;color:#888;padding:8px 20px;border-radius:4px;font-size:12px;cursor:pointer;font-family:Arial,sans-serif;">Save as PDF / Print</button></div>`:'';
   const pstyle=forExport?`<style>@media print{button{display:none!important;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}</style>`:'';
   const vline=v.vl?'This estimate is valid for 30 days from the date of issue.':'';
-  return`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${v.en} — ${CJ.name}</title><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">${pstyle}</head><body style="margin:0;padding:0;background:#F7F6F2;font-family:'DM Sans',Arial,sans-serif;">
+
+  return`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${v.en} — ${CJ.name}</title><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">${pstyle}</head>
+<body style="margin:0;padding:0;background:#F7F6F2;font-family:'DM Sans',Arial,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F6F2;padding:2rem 1rem;"><tr><td align="center">
 <table width="620" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;max-width:620px;width:100%;">
 <tr><td style="padding:2.5rem 2.5rem 2rem;border-bottom:2px solid #1A1917;">
   <table width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td style="vertical-align:top;"><div style="font-size:26px;font-family:'DM Serif Display',Georgia,serif;color:#1A1917;letter-spacing:-0.02em;">${v.cn}</div><div style="font-size:12px;color:#8A887F;margin-top:6px;line-height:1.8;">${v.ct}<br>${v.lo}<br>${v.em}${v.ph?' · '+v.ph:''}</div></td>
+    <td style="vertical-align:top;"><div style="font-size:26px;font-family:'DM Serif Display',Georgia,serif;color:#1A1917;">${v.cn}</div><div style="font-size:12px;color:#8A887F;margin-top:6px;line-height:1.8;">${v.ct}<br>${v.lo}<br>${v.em}${v.ph?' · '+v.ph:''}</div></td>
     <td style="vertical-align:top;text-align:right;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:#C8C5BB;">Estimate</div><div style="font-size:22px;font-family:'DM Serif Display',Georgia,serif;color:#1A1917;margin-top:3px;">${v.en}</div><div style="font-size:12px;color:#8A887F;margin-top:2px;">${today}</div></td>
   </tr></table>
   <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:1.75rem;"><tr>
@@ -541,8 +767,6 @@ function buildEst(v,forExport){
   <div style="border-top:2px solid #1A1917;padding-top:1rem;margin-top:0.5rem;">
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td style="padding:4px 0;font-size:13px;color:#8A887F;">Scope subtotal</td><td style="padding:4px 0;font-size:13px;color:#8A887F;text-align:right;">${fmt(sub)}</td></tr>
-      ${mgrows}
-      <tr><td style="padding:4px 0;font-size:13px;color:#555;">My scope total</td><td style="padding:4px 0;font-size:13px;color:#555;text-align:right;">${fmt(myt)}</td></tr>
       ${trow}
       <tr><td style="padding:14px 0 4px;font-size:20px;font-family:'DM Serif Display',Georgia,serif;color:#1A1917;border-top:1px solid #E4E2DA;">Project total</td><td style="padding:14px 0 4px;font-size:20px;font-family:'DM Serif Display',Georgia,serif;color:#1A1917;text-align:right;border-top:1px solid #E4E2DA;">${fmt(grand)}</td></tr>
     </table>
@@ -561,25 +785,50 @@ function doEmail(){const v=exV();const s=encodeURIComponent(`Estimate ${v.en} �
 function renderProfile(){
   const sel=document.getElementById('prof-trade');
   sel.innerHTML=Object.entries(TD).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
-  if(UP){sel.value=UP.trade||'millwork';document.getElementById('def-oh').value=UP.defaultOverhead||10;document.getElementById('def-mg').value=UP.defaultMargin||20;document.getElementById('def-ct').value=UP.defaultContingency||5;document.getElementById('def-oh-v').textContent=(UP.defaultOverhead||10)+'%';document.getElementById('def-mg-v').textContent=(UP.defaultMargin||20)+'%';document.getElementById('def-ct-v').textContent=(UP.defaultContingency||5)+'%';}
+  if(UP){
+    sel.value=UP.trade||'millwork';
+    document.getElementById('def-oh').value=UP.defaultOverhead||10;
+    document.getElementById('def-mg').value=UP.defaultMargin||20;
+    document.getElementById('def-ct').value=UP.defaultContingency||5;
+    document.getElementById('def-oh-v').textContent=(UP.defaultOverhead||10)+'%';
+    document.getElementById('def-mg-v').textContent=(UP.defaultMargin||20)+'%';
+    document.getElementById('def-ct-v').textContent=(UP.defaultContingency||5)+'%';
+    document.getElementById('est-prefix').value=UP.estPrefix||'EST';
+    document.getElementById('est-counter').value=UP.estCounter||1;
+  }
   renderRC();
 }
+
+function updPrefix(){if(UP)UP.estPrefix=document.getElementById('est-prefix').value||'EST';}
+function updCounter(){if(UP)UP.estCounter=parseInt(document.getElementById('est-counter').value)||1;}
 function onDM(k,v){if(!UP)return;const m={oh:'defaultOverhead',mg:'defaultMargin',ct:'defaultContingency'};UP[m[k]]=parseInt(v);document.getElementById(`def-${k}-v`).textContent=v+'%';}
+
 function renderRC(){
   const t=document.getElementById('prof-trade').value;
   if(!UP)return;
   if(!UP.rateCards)UP.rateCards=JSON.parse(JSON.stringify(DRC));
   if(!UP.rateCards[t])UP.rateCards[t]=JSON.parse(JSON.stringify(DRC[t]||[]));
   const rc=UP.rateCards[t];
-  const rows=rc.map((r,i)=>`<tr><td><input type="text" value="${r.label}" onchange="updR('${t}',${i},'label',this.value)" style="width:100%;" /></td><td><input type="text" value="${r.unit}" onchange="updR('${t}',${i},'unit',this.value)" style="width:50px;" /></td><td><input type="number" value="${r.cost}" min="0" step="0.01" onchange="updR('${t}',${i},'cost',this.value)" style="width:85px;" /></td><td><select class="cat-sel" onchange="updR('${t}',${i},'cat',this.value)"><option value="materials" ${r.cat==='materials'?'selected':''}>Materials</option><option value="labour" ${r.cat==='labour'?'selected':''}>Labour</option><option value="equipment" ${r.cat==='equipment'?'selected':''}>Equipment</option></select></td><td><button style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;" onclick="remR('${t}',${i})">×</button></td></tr>`).join('');
-  document.getElementById('rc-body').innerHTML=`<div class="section-title">${TD[t]?.label} — unit costs <button class="btn btn-sm" onclick="addR('${t}')" style="font-size:11px;padding:3px 9px;">+ Add</button></div><table class="rate-table"><thead><tr><th>Item</th><th>Unit</th><th>Cost ($)</th><th>Category</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  const rows=rc.map((r,i)=>`<tr>
+    <td><input type="text" value="${r.label}" onchange="updR('${t}',${i},'label',this.value)" style="width:100%;" /></td>
+    <td><input type="text" value="${r.unit}" onchange="updR('${t}',${i},'unit',this.value)" style="width:50px;" /></td>
+    <td><input type="number" value="${r.cost}" min="0" step="0.01" onchange="updR('${t}',${i},'cost',this.value)" style="width:85px;" /></td>
+    <td><select class="cat-sel" onchange="updR('${t}',${i},'cat',this.value)"><option value="materials" ${r.cat==='materials'?'selected':''}>Materials</option><option value="labour" ${r.cat==='labour'?'selected':''}>Labour</option><option value="equipment" ${r.cat==='equipment'?'selected':''}>Equipment</option></select></td>
+    <td><button style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;" onclick="remR('${t}',${i})">×</button></td>
+  </tr>`).join('');
+  document.getElementById('rc-body').innerHTML=`<div class="section-title">${TD[t]?.label} — unit costs <button class="btn btn-sm" onclick="addR('${t}')" style="font-size:11px;padding:3px 9px;">+ Add</button></div>
+    <table class="rate-table"><thead><tr><th>Item</th><th>Unit</th><th>Cost ($)</th><th>Category</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+
 function updR(t,i,k,v){if(!UP?.rateCards?.[t])return;UP.rateCards[t][i][k]=k==='cost'?parseFloat(v)||0:v;}
 function remR(t,i){UP.rateCards[t].splice(i,1);renderRC();}
 function addR(t){UP.rateCards[t].push({id:'c_'+Date.now(),label:'New item',unit:'ls',cost:0,cat:'materials'});renderRC();}
+
 async function saveProfile(){
   if(!CU||!UP)return;
   UP.trade=document.getElementById('prof-trade').value;
+  UP.estPrefix=document.getElementById('est-prefix').value||'EST';
+  UP.estCounter=parseInt(document.getElementById('est-counter').value)||1;
   await db.collection('users').doc(CU.uid).set(UP);
   flash();go('s-jobs');
 }
